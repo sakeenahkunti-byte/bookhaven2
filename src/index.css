@@ -1,0 +1,227 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Official logo typeface: Canela (uses local licensed install or self-hosted files in /public/fonts/) */
+@font-face {
+  font-family: "Canela";
+  src:
+    local("Canela Light"),
+    local("Canela-Light"),
+    local("Canela"),
+    url("/fonts/Canela-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Canela";
+  src:
+    local("Canela Regular"),
+    local("Canela-Regular"),
+    local("Canela"),
+    url("/fonts/Canela-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-logo: "Canela", "Canela Web", "Canela Text", serif;
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Bodoni Moda", ui-serif, Georgia, serif;
+
+  /* Refined Editorial Palette */
+  --color-midnight-950: #0B111C;
+  --color-midnight-900: #111B2E;
+  --color-midnight-800: #182640;
+  --color-midnight-700: #243758;
+
+  --color-ivory-50: #FDFBF8;
+  --color-ivory-100: #FAF7F2;
+  --color-ivory-200: #EFEAE1;
+  --color-ivory-300: #E2DACB;
+
+  --color-champagne-300: #E5D4B3;
+  --color-champagne-400: #C6A979;
+  --color-champagne-500: #B59460;
+  --color-champagne-600: #8E7142;
+
+  --color-rose-300: #DFC0C2;
+  --color-rose-400: #C49B9E;
+  --color-rose-500: #9E7377;
+
+  --color-forest-500: #2E5547;
+  --color-forest-600: #223F35;
+  --color-forest-700: #172C25;
+
+  --color-taupe-400: #A59789;
+  --color-taupe-500: #8C7E71;
+  --color-taupe-600: #6F6358;
+
+  --color-charcoal-800: #26282E;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FAF7F2;
+    color: #111B2E;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html.dark {
+    background-color: #0B111C;
+    color: #F4EFE7;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #C6A979;
+  }
+}
+
+.font-logo {
+  font-family: var(--font-logo);
+  font-optical-sizing: auto;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans-ui {
+  font-family: var(--font-sans);
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft editorial motion primitives */
+@keyframes bh-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bh-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bh-splash-bg {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bh-splash-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bh-splash-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+.animate-bh-fade-up {
+  animation: bh-fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-bh-fade-in {
+  animation: bh-fade-in 0.35s ease-out both;
+}
+
+.animate-bh-splash-bg {
+  animation: bh-splash-bg 0.36s ease-out both;
+}
+
+.animate-bh-splash-symbol {
+  animation: bh-splash-reveal 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.animate-bh-splash-wordmark {
+  animation: bh-splash-reveal 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
+}
+
+.animate-bh-splash-line-in {
+  animation: bh-fade-in 0.42s ease-out 0.42s both;
+}
+
+.animate-bh-splash-bar {
+  animation: bh-splash-bar 1.55s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bh-fade-up,
+  .animate-bh-fade-in,
+  .animate-bh-splash-bg,
+  .animate-bh-splash-symbol,
+  .animate-bh-splash-wordmark,
+  .animate-bh-splash-line-in,
+  .animate-bh-splash-bar {
+    animation: none;
+  }
+}
+
+/* Safe area padding helpers for mobile PWA */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Subtle refined scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(17, 27, 46, 0.14);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(244, 239, 231, 0.16);
+}

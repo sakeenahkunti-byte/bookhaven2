@@ -1,0 +1,6 @@
+{
+  "name": "BOOKHAVEN",
+  "description": "Personal digital reading companion for organizing libraries, tracking reading progress, journaling, saving quotes, and exploring reading statistics.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
